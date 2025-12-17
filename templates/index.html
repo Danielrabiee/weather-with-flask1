@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block tite %}WeatherInfo{% endblock tite %}
+{% block content %}
+<form action=""method="POST">
+    <label for="city">city</label>
+    <input type="text" name="city" required/> <br/> <br/>
+    <input type="submit"value="ok"/>
+</form>
+ {% if res %}
+ <p>windspeed={{res.wind.speed}}</p>
+ <p>temp={{res.main.temp}}</p>
+ <p>time={{date}}</p>
+ <p>city={{res.name}}</p>
+ <p>humidity={{res.main.humidity}}</p>
+ 
+ {% endif %}
+ {% if erorr %}
+ <p>{{erorr}}</p>
+ 
+{% endif %}
+
+{% endblock content %}
